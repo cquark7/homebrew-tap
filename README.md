@@ -14,13 +14,21 @@ Homebrew formulae for tools by [cquark7](https://github.com/cquark7).
 brew install cquark7/tap/withhold
 ```
 
-Or tap first, then install any formula:
+Homebrew 6.0+ requires explicit trust for third-party taps. The fully qualified
+command above trusts only that formula. To tap first and install by short name,
+trust the formula explicitly:
 
 ```sh
 brew tap cquark7/tap
+brew trust --formula cquark7/tap/withhold
 brew install withhold
 ```
 
+Avoid whole-tap trust unless you intend to trust every current and future
+formula in this tap.
+
 Each formula is generated and updated by its project's release workflow on
-stable releases, with platform-specific checksums pinned in
-`Formula/<name>.rb`.
+stable releases, with platform-specific SHA-256 checksums pinned in
+`Formula/<name>.rb`. Release archives include Sigstore build-provenance
+attestations, which can be checked with
+`gh attestation verify <archive> -R cquark7/<project>`.
